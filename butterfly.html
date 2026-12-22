@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Neo Butterfly </title>
+        <style>
+            body {
+                background-color: #020208;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+                align-items:center;
+                justify-content:center;
+                display:flex;
+                height:100vh;
+            }
+            canvas {
+                width: min(100vw,56.25vh);
+                height: min(100vh,177.78vw);
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="canvas"></canvas>
+        
+        <script >
+            const canvas=documents.getElementById("canvas");
+            const ctx=canvas.getContext("2d");
+            const width=720; height=1280; canvas.width=width; canvas.height=height;
+            const colors=["#27edff","#20aaff","#5865ff","#a64aff","#ff64aff","#ff4bc8","#ffad42","fff06a","#65f5a0"];
+            let path=[], dots=[], stars=[];
+            let current=0, progress=0, frame=0;
+            const  speed=0.018;
+            function bezier(po,p1,p2,p3,t){
+               // const cX=3*(p1.x-po.x), bX=3*(p2.x-p1.x)-cX, aX=p3.x-po.x-cX-bX;
+                //const cY=3*(p1.y-po.y), bY=3*(p2.y-p1.y)-cY, aY=p3.y-po.y-cY-bY;
+                /*const x=aX*t*t*t+bX*t*t+cX*t+po.x;
+                const y=aY*t*t*t+bY*t*t+cY*t+po.y;
+                return {x:x,y:y};*/
+                const u=1-t;
+                return {
+                    x:u*u*u*po.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,
+                    y:u*u*u*po.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y
+                };
+            }
+                    </script>
+</html>
